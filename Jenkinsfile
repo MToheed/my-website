@@ -6,6 +6,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building my website'
+                echo "Build Number: ${env.BUILD_NUMBER}"
             }
         }
 
