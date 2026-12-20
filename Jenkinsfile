@@ -7,6 +7,7 @@ pipeline {
             steps {
                 echo 'Building my website'
                 echo "Build Number: ${env.BUILD_NUMBER}"
+                echo "Job Name: ${env.JOB_NAME}"
             }
         }
 
