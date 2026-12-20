@@ -1,6 +1,31 @@
 pipeline {
     agent any
-
+    
+    parameters {
+        string(
+            name: 'APP_NAME',
+            defaultValue: 'my-website',
+            description: 'Enter application name'
+        )
+        
+        choice(
+            name: 'DEPLOY_ENV',
+            choices: ['development', 'staging', 'production'],
+            description: 'Select deployment environment'
+        )
+        
+        booleanParam(
+            name: 'RUN_TESTS',
+            defaultValue: true,
+            description: 'Run application tests'
+        ) 
+         
+        password(
+            name: 'APP_PASSWORD',
+            defaultValue: '',
+            description: 'Application password'
+        )
+    }
     stages {
 
         stage('Build') {
