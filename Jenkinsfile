@@ -44,7 +44,6 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Testing my website'
-                error 'Testing pipeline failure'
             }
         }
 
