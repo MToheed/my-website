@@ -60,5 +60,17 @@ pipeline {
             echo 'Pipeline execution finished'
         }
 
+        success {
+            echo 'Pipeline completed successfully'
+        }
+ 
+        failure {
+            echo 'Pipeline failed'
+        }
+     
+        cleanup {
+            echo 'Pipeline cleanup completed'
+        }
+
     }
 }
