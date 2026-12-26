@@ -45,7 +45,9 @@ pipeline {
             steps {
                 echo 'Testing my website'
 
-                catchError(buildResult: 'SUCCESS') {
+                catchError(buildResult: 'SUCCESS',
+                           stageResult: 'FAILURE'
+                ) {
                     error 'Testing an error'
                 }
  
