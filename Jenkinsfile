@@ -44,6 +44,12 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Testing my website'
+
+                catchError {
+                    error 'Testing an error'
+                }
+ 
+                echo 'Test stage continued'
             }
         }
 
