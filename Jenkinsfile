@@ -41,10 +41,16 @@ pipeline {
             }
         }
         
-        stage('Docker check') {
+        stage('Docker Check') {
             steps {
                 sh 'docker ps'
             } 
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t my-website .'
+	    }
         }
 
         stage('Test') {
