@@ -40,18 +40,16 @@ pipeline {
                 echo "Job Base Name: ${env.JOB_BASE_NAME}"
             }
         }
+        
+        stage('Docker check') {
+            steps {
+                sh 'docker ps'
+            } 
+        }
 
         stage('Test') {
             steps {
                 echo 'Testing my website'
-
-                catchError(buildResult: 'SUCCESS',
-                           stageResult: 'FAILURE'
-                ) {
-                    error 'Testing an error'
-                }
- 
-                echo 'Test stage continued'
             }
         }
 
