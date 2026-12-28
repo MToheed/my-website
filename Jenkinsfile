@@ -64,6 +64,13 @@ pipeline {
                 sh 'docker build -t my-website .'
 	    }
         }
+ 
+        stage('Docker Push') {
+            steps {
+                sh 'docker tag my-website:latest toheedwajid/my-website:v1'
+                sh 'docker push toheedwajid/my-website:v1'
+            }
+        }
 
         stage('Test') {
             steps {
