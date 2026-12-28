@@ -67,8 +67,8 @@ pipeline {
  
         stage('Docker Push') {
             steps {
-                sh 'docker tag my-website:latest toheedwajid/my-website:v1'
-                sh 'docker push toheedwajid/my-website:v1'
+                sh 'docker tag my-website:latest toheedwajid/my-website:v${BUILD_NUMBER}'
+                sh 'docker push toheedwajid/my-website:v${BUILD_NUMBER}'
             }
         }
 
