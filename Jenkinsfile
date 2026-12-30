@@ -80,8 +80,10 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                echo 'Starting application deployment'
-                sh 'docker ps'
+                sh '''
+                    docker rm -f my-website-deploy || true
+                    docker run -d --name my-website-deploy -p 8083:80 my-website:latest
+                '''
             }
         }
 
