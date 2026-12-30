@@ -80,7 +80,8 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                echo 'Deploying my website'
+                echo 'Starting application deployment'
+                sh 'docker ps'
             }
         }
 
