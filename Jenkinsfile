@@ -94,7 +94,11 @@ pipeline {
 
             post {
                 failure {
-                    echo 'Deployment failed. Check Docker logs'
+                    echo 'Deployment failed. Rolling back...'
+                    sh '''
+                        docker rm -f my-website-deploy || true
+                        docker run -d --name my-website-deploy -p 8083:80 my-website:v$((BUILD_NUMBER - 1))    
+                    '''
                 }
                 
                 success {
