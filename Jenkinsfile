@@ -91,6 +91,16 @@ pipeline {
                     docker run -d --name my-website-deploy -p 8083:80 my-website:latest
                 '''
             }
+
+            post {
+                failure {
+                    echo 'Deployment failed. Check Docker logs'
+                }
+                
+                success {
+                    echo 'Deployment successful'
+                }
+            }
         }
 
     }
